@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import kraft from "../kraft.jpg";
 import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
 import { useLang } from "@/context/LanguageContext";
@@ -133,12 +135,9 @@ export default function AboutContent() {
                 ))}
               </ul>
             </ScrollReveal>
-            <ScrollReveal className="md:w-1/2 relative h-[400px] w-full rounded-2xl overflow-hidden" delay={0.15}>
-              <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1542601906897-05ac899ed5f1?w=900&auto=format&fit=crop')" }}
-              />
-              <div className="absolute inset-0 bg-black/30" />
+            <ScrollReveal className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl md:w-1/2" delay={0.15}>
+              <Image src={kraft} fill placeholder="blur" sizes="(min-width: 768px) 48vw, 95vw"
+                alt={lang === "cn" ? "牛皮纸包装设计示意" : "Kraft paper packaging concept"} className="object-cover" />
             </ScrollReveal>
           </div>
         </div>
