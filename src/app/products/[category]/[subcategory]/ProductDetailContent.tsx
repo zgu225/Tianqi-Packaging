@@ -21,7 +21,7 @@ const pageCopy = {
     galleryTag: "Product Gallery",
     examples: "Examples",
     galleryText:
-      "Browse product references from this category. Add more images to the matching folder in public/products and they will appear here automatically.",
+      "These AI-generated concepts illustrate design options. Include the reference number in your inquiry and confirm materials and colours with a sample.",
     briefTag: "Product Brief",
     briefTitle: "Custom Scope",
     oem: "OEM / ODM",
@@ -43,7 +43,7 @@ const pageCopy = {
     galleryTag: "产品图库",
     examples: "案例展示",
     galleryText:
-      "浏览此小类的产品参考图。将更多图片放入 public/products 对应目录后，页面会自动显示。",
+      "以下 AI 生成的设计示意图供选型参考。询价时可注明图片编号，实际材质与颜色请以确认样为准。",
     briefTag: "产品概要",
     briefTitle: "定制范围",
     oem: "OEM / ODM",
@@ -97,7 +97,7 @@ export default function ProductDetailContent({
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/contact"
+                  href={`/contact?product=${subcategory.slug}`}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white transition hover:bg-accent hover:text-accent-foreground"
                 >
                   {copy.quote}
@@ -129,7 +129,7 @@ export default function ProductDetailContent({
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {galleryImages.map((image) => (
+            {galleryImages.map((image, index) => (
               <a
                 key={image.src}
                 href={image.src}
@@ -140,12 +140,13 @@ export default function ProductDetailContent({
                 <div className="relative aspect-square">
                   <Image
                     src={image.src}
-                    alt={image.alt}
+                    alt={`${subcategory.name} #${index + 1}`}
                     fill
                     className="object-cover transition duration-700 group-hover:scale-105"
-                    quality={95}
+                    quality={82}
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   />
+                  <span className="absolute bottom-3 left-3 rounded bg-black/75 px-2 py-1 text-xs text-white">#{index + 1}</span>
                 </div>
               </a>
             ))}
