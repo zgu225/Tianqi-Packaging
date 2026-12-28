@@ -106,17 +106,19 @@ export default function ProductDetailContent({
               </div>
             </div>
 
-            <ProductBriefPanel
-              applications={subcategory.applications}
-              copy={copy}
-              finishes={subcategory.finishes}
-              options={subcategory.options}
-            />
+            <a href="#gallery" className="group relative mx-auto block aspect-square w-full max-w-lg overflow-hidden rounded-2xl bg-stone-200">
+              <Image src={subcategory.image} alt={subcategory.name} fill priority
+                sizes="(min-width: 560px) 512px, 94vw"
+                className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
+              <span className="absolute bottom-4 left-4 rounded-full bg-primary/90 px-4 py-2 text-sm font-medium text-white">
+                {lang === "cn" ? "查看设计参考" : "View design concepts"} · {galleryImages.length} ↓
+              </span>
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-16">
+      <section id="gallery" className="scroll-mt-20 bg-white py-16">
         <div className="container mx-auto px-6">
           <div className="mb-8 max-w-2xl">
             <p className="text-sm font-bold uppercase tracking-widest text-accent">
@@ -154,6 +156,15 @@ export default function ProductDetailContent({
         </div>
       </section>
 
+      <section className="container mx-auto px-6">
+            <ProductBriefPanel
+              applications={subcategory.applications}
+              copy={copy}
+              finishes={subcategory.finishes}
+              options={subcategory.options}
+            />
+      </section>
+
       <section className="bg-white py-20">
         <div className="container mx-auto grid gap-10 px-6 lg:grid-cols-3">
           <DetailList title={copy.applicationsList} items={subcategory.applications} />
@@ -182,20 +193,20 @@ export default function ProductDetailContent({
             </Link>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {siblingSubcategories.map((item) => (
               <Link
                 key={item.slug}
                 href={`/products/${category.slug}/${item.slug}`}
                 className="group overflow-hidden rounded-lg bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <div className="relative h-48">
+                <div className="relative aspect-square">
                   <Image
                     src={item.image}
                     alt={item.name}
                     fill
                     className="object-cover transition duration-700 group-hover:scale-105"
-                    sizes="(min-width: 768px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   />
                 </div>
                 <div className="p-5">
