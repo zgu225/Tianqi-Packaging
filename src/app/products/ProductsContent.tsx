@@ -63,7 +63,7 @@ export default function ProductsContent() {
                       href={`/products/${category.slug}/${subcategory.slug}`}
                       className="group overflow-hidden rounded-lg border border-gray-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
                     >
-                      <div className="relative h-56">
+                      <div className="relative aspect-square">
                         <Image
                           src={subcategory.image}
                           alt={subcategory.name}
