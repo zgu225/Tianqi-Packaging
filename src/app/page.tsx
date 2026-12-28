@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import FAQ from "@/components/FAQ";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -11,44 +12,37 @@ export default function Home() {
   const { lang } = useLang();
   const t = translations[lang].home;
   const productCategories = getLocalizedProductCategories(lang);
-  const internalPhotoSlots =
-    lang === "cn"
-      ? ["生产车间", "样品展示区", "质检与打样"]
-      : ["Production Floor", "Sample Room", "QC & Sampling"];
+  const cn = lang === "cn";
+  const checks = cn ? [
+    ["核对尺寸与结构", "用实物试装，检查内托是否固定产品、盒盖能否顺畅开合。卡牌套盒还要预留说明书和整副牌的厚度。"],
+    ["检查文字与工艺", "逐面核对文案、条码和折线位置。把烫金、压纹或局部 UV 的区域单独标出，确认哪些效果需要实物打样。"],
+    ["确认交付计划", "记录样品版本、每款数量和收货地。样品、设计稿及订单细节确认后，常规大货生产约需 20–25 天，运输时间另计。"]
+  ] : [
+    ["Test the fit", "Pack the actual product. Check that the insert holds it securely and the lid closes easily. For card boxes, include the full deck and booklet."],
+    ["Review the artwork", "Check the copy, barcodes and fold lines on each panel. Mark foil, embossing and spot UV areas separately and ask which finishes need a physical proof."],
+    ["Plan delivery", "Record the approved sample version, quantity per design and destination. Allow about 20–25 days for standard production after sample, artwork and order approval, plus transit time."]
+  ];
 
   return (
     <main className="min-h-screen">
       {/* ── Hero ── */}
-      <section className="relative h-screen flex items-center justify-center bg-primary text-white overflow-hidden">
-        <div className="absolute inset-0 bg-black/50 z-0" />
-        <div
-          className="absolute inset-0 -z-10 bg-cover bg-center opacity-70"
-          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1532153955177-f59af40d6472?q=80&w=2070&auto=format&fit=crop')" }}
-        />
-        <div className="container mx-auto px-6 relative z-10 text-center">
-          <span className="inline-block py-1.5 px-4 border border-white/30 rounded-full text-xs mb-8 uppercase tracking-[0.2em] backdrop-blur-sm text-gray-200">
-            {t.hero.badge}
-          </span>
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight leading-tight">
-            {t.hero.h1a}
-            <br />
-            <span className="text-accent">{t.hero.h1b}</span>
-          </h1>
-          <p className="text-xl md:text-2xl mb-10 text-gray-300 max-w-2xl mx-auto font-light leading-relaxed">
-            {t.hero.p}
-          </p>
-          <div className="flex gap-4 justify-center flex-col sm:flex-row">
-            <Link href="/contact" className="bg-accent text-accent-foreground px-8 py-4 rounded-full font-semibold hover:opacity-90 transition shadow-lg">
-              {t.hero.cta1}
-            </Link>
-            <Link href="/products" className="border border-white/40 bg-white/5 backdrop-blur-sm px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-black transition">
-              {t.hero.cta2}
-            </Link>
+      <section className="bg-primary text-white">
+        <div className="container mx-auto grid items-center gap-10 px-6 pb-14 pt-32 lg:grid-cols-2 lg:gap-16 lg:py-24 lg:pt-36">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{t.hero.badge}</p>
+            <h1 className="my-6 text-4xl font-bold tracking-tight sm:text-5xl xl:text-6xl !leading-[1.12]">
+              {t.hero.h1a}<br /><span className="text-accent">{t.hero.h1b}</span>
+            </h1>
+            <p className="max-w-xl text-lg leading-relaxed text-stone-300">{t.hero.p}</p>
+            <div className="mt-8 flex flex-wrap gap-3 text-center font-semibold">
+              <Link href="/contact" className="rounded-full bg-accent px-6 py-3 text-primary hover:bg-white">{t.hero.cta1}</Link>
+              <Link href="/products" className="rounded-full border border-white/50 px-6 py-3 hover:bg-white hover:text-primary">{t.hero.cta2}</Link>
+            </div>
           </div>
-        </div>
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/40">
-          <span className="text-xs tracking-widest uppercase">{t.hero.scroll}</span>
-          <div className="w-px h-10 bg-white/20 animate-pulse" />
+          <Link href="/products/paper-box/gifts-box" className="group relative block aspect-square overflow-hidden rounded-2xl">
+            <Image src="/products/paper-box/gifts-box/ai-example-01.jpg" alt={cn ? "深蓝色礼盒与笔记本套装示意图" : "Navy gift box concept with a fitted notebook and pen insert"} fill priority sizes="(min-width: 1024px) 46vw, 95vw" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
+            <span className="absolute bottom-5 left-5 rounded-full bg-primary/90 px-5 py-3 text-sm">{cn ? "礼盒设计参考" : "Gift box concepts"} →</span>
+          </Link>
         </div>
       </section>
 
@@ -70,7 +64,7 @@ export default function Home() {
       <section className="py-24 bg-white">
         <ScrollReveal className="container mx-auto px-6">
           <div className="text-center mb-16 max-w-2xl mx-auto">
-            <span className="text-accent text-sm font-bold uppercase tracking-widest">{t.products.tagline}</span>
+            <span className="text-amber-800 text-sm font-bold uppercase tracking-widest">{t.products.tagline}</span>
             <h2 className="text-4xl font-bold mt-3 mb-4 text-primary">{t.products.h2}</h2>
             <p className="text-gray-500">{t.products.p}</p>
           </div>
@@ -86,7 +80,7 @@ export default function Home() {
                   style={{ backgroundImage: `url('${category.image}')` }}
                 />
                 <div className="p-6">
-                  <span className="text-xs font-bold uppercase tracking-widest text-accent">{category.menuName}</span>
+                  <span className="text-xs font-bold uppercase tracking-widest text-amber-800">{category.menuName}</span>
                   <h3 className="mt-1 text-2xl font-bold text-primary">{category.name}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-gray-500">{category.description}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
@@ -99,7 +93,7 @@ export default function Home() {
                       </span>
                     ))}
                   </div>
-                  <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary transition group-hover:text-accent">
+                  <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary transition group-hover:text-amber-800">
                     {t.products.learnMore}
                   </span>
                 </div>
@@ -114,42 +108,11 @@ export default function Home() {
         </ScrollReveal>
       </section>
 
-      {/* ── Internal Company Images Placeholder ── */}
-      <section className="bg-stone-50 py-20">
-        <ScrollReveal className="container mx-auto px-6">
-          <div className="mb-10 max-w-2xl">
-            <span className="text-sm font-bold uppercase tracking-widest text-accent">
-              {lang === "cn" ? "公司内部展示" : "Inside Tianqi"}
-            </span>
-            <h2 className="mt-3 text-3xl font-bold text-primary md:text-4xl">
-              {lang === "cn" ? "工厂、样品与生产细节" : "Factory, Samples, and Production Details"}
-            </h2>
-            <p className="mt-4 text-gray-500">
-              {lang === "cn"
-                ? "这里后续可以放置真实车间、样品间、质检和打样流程图片。"
-                : "This area is reserved for real workshop, sample room, quality control, and prototyping photos."}
-            </p>
-          </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {internalPhotoSlots.map((slot) => (
-              <div
-                key={slot}
-                className="flex aspect-[4/3] items-end rounded-2xl border border-dashed border-gray-300 bg-gradient-to-br from-white to-stone-200 p-5"
-              >
-                <span className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
-                  {slot}
-                </span>
-              </div>
-            ))}
-          </div>
-        </ScrollReveal>
-      </section>
-
       {/* ── Why Tianqi ── */}
       <section className="py-24 bg-stone-50">
         <ScrollReveal className="container mx-auto px-6">
           <div className="text-center mb-16 max-w-2xl mx-auto">
-            <span className="text-accent text-sm font-bold uppercase tracking-widest">{t.why.tagline}</span>
+            <span className="text-amber-800 text-sm font-bold uppercase tracking-widest">{t.why.tagline}</span>
             <h2 className="text-4xl font-bold mt-3 mb-4 text-primary">{t.why.h2}</h2>
             <p className="text-gray-500">{t.why.p}</p>
           </div>
@@ -171,7 +134,7 @@ export default function Home() {
       <section className="py-24 bg-white">
         <ScrollReveal className="container mx-auto px-6">
           <div className="text-center mb-16 max-w-2xl mx-auto">
-            <span className="text-accent text-sm font-bold uppercase tracking-widest">{t.industries.tagline}</span>
+            <span className="text-amber-800 text-sm font-bold uppercase tracking-widest">{t.industries.tagline}</span>
             <h2 className="text-4xl font-bold mt-3 mb-4 text-primary">{t.industries.h2}</h2>
             <p className="text-gray-500">{t.industries.p}</p>
           </div>
@@ -222,7 +185,7 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center gap-16">
             <ScrollReveal className="md:w-1/2">
-              <span className="text-accent text-sm font-bold uppercase tracking-widest">{t.sustainability.tagline}</span>
+              <span className="text-amber-800 text-sm font-bold uppercase tracking-widest">{t.sustainability.tagline}</span>
               <h2 className="text-4xl font-bold mt-3 mb-6 text-primary">{t.sustainability.h2}</h2>
               <p className="text-gray-600 mb-8 leading-relaxed">{t.sustainability.p}</p>
               <ul className="space-y-4">
@@ -286,30 +249,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Testimonials ── */}
-      <section className="py-24 bg-white">
-        <ScrollReveal className="container mx-auto px-6">
-          <div className="text-center mb-16 max-w-2xl mx-auto">
-            <span className="text-accent text-sm font-bold uppercase tracking-widest">{t.testimonials.tagline}</span>
-            <h2 className="text-4xl font-bold mt-3 mb-4 text-primary">{t.testimonials.h2}</h2>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {t.testimonials.items.map((item, i) => (
-              <div key={i} className="p-8 bg-stone-50 rounded-2xl border border-gray-100 hover:shadow-lg transition-all duration-300 flex flex-col">
-                <div className="flex gap-1 mb-6">
-                  {Array.from({ length: item.rating }).map((_, j) => (
-                    <span key={j} className="text-accent text-lg">★</span>
-                  ))}
-                </div>
-                <p className="text-gray-700 leading-relaxed flex-1 mb-6 italic">"{item.quote}"</p>
-                <div>
-                  <p className="font-bold text-primary">{item.author}</p>
-                  <p className="text-gray-500 text-sm">{item.company}</p>
-                </div>
-              </div>
+      <section className="bg-white py-20" id="sample-guide" style={{ scrollMarginTop: 80 }}>
+        <div className="container mx-auto px-6">
+          <p className="text-sm font-bold uppercase tracking-widest text-amber-800">{cn ? "样品确认清单" : "Sample checklist"}</p>
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">{cn ? "量产前，先确认这三件事" : "What to check before production"}</h2>
+          <ol className="my-10 grid gap-8 md:grid-cols-3">
+            {checks.map(([title, detail], index) => (
+              <li key={title} className="border-t-2 border-accent pt-5">
+                <h3 className="mb-3 text-xl font-semibold"><span className="mr-3 text-amber-800">0{index+1}</span>{title}</h3>
+                <p className="leading-7 text-stone-600">{detail}</p>
+              </li>
             ))}
-          </div>
-        </ScrollReveal>
+          </ol>
+          <Link href="/finishes" className="font-semibold underline underline-offset-4">{cn ? "比较不同表面工艺" : "Compare print finishes"} →</Link>
+        </div>
       </section>
 
       {/* ── FAQ ── */}
@@ -317,7 +270,7 @@ export default function Home() {
         <ScrollReveal className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
-              <span className="text-accent text-sm font-bold uppercase tracking-widest">{t.faq.tagline}</span>
+              <span className="text-amber-800 text-sm font-bold uppercase tracking-widest">{t.faq.tagline}</span>
               <h2 className="text-4xl font-bold mt-3 text-primary">{t.faq.h2}</h2>
             </div>
             <FAQ />
@@ -334,7 +287,7 @@ export default function Home() {
             <Link href="/contact" className="bg-primary text-white px-8 py-4 rounded-full font-semibold hover:opacity-90 transition shadow-lg">
               {t.cta.cta1}
             </Link>
-            <Link href="/contact" className="border-2 border-primary/30 text-primary px-8 py-4 rounded-full font-semibold hover:border-primary transition">
+            <Link href="/contact?intent=sample" className="border-2 border-primary/30 text-primary px-8 py-4 rounded-full font-semibold hover:border-primary transition">
               {t.cta.cta2}
             </Link>
           </div>

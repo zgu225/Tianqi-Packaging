@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+
 
 export const metadata: Metadata = {
-    title: "Tianqi Packaging 天启包装 | Premium Custom Paper Boxes & Sustainable Solutions",
+    title: "Tianqi Packaging 天启包装 | Custom Paper Boxes, Card Decks & Stationery",
     description: "Tianqi Packaging 天启包装 specializes in high-end custom paper packaging, including paper boxes, card decks, stationery, and sustainable retail packaging solutions.",
 };
 
@@ -21,7 +21,7 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en">
-            <body className={inter.className}>
+            <body>
                 <LanguageProvider>
                     <Navbar />
                     <PageTransitionWrapper>
