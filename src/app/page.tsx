@@ -8,6 +8,24 @@ import { useLang } from "@/context/LanguageContext";
 import { getLocalizedProductCategories } from "@/data/products";
 import { translations } from "@/lib/translations";
 
+import beauty from "./beauty.jpg";
+import food from "./food.jpg";
+import tech from "./tech.jpg";
+import jewelry from "./jewelry.jpg";
+import fashion from "./fashion.jpg";
+import mailer from "./mailer.jpg";
+import kraft from "./kraft.jpg";
+import swatch from "./swatch.jpg";
+
+const industryPhotos = [
+  { src: beauty, en: "Ivory skincare box with a fitted serum and cream insert", cn: "带精华瓶和面霜内托的米白色护肤礼盒" },
+  { src: food, en: "Matching sage green tea tube and folding carton", cn: "鼠尾草绿茶叶纸罐与折叠纸盒" },
+  { src: tech, en: "Navy earbud box with a moulded paper tray", cn: "带纸浆模塑内托的深蓝色耳机盒" },
+  { src: jewelry, en: "Pendant necklace in a navy presentation box", cn: "配有浅色衬垫的深蓝色项链礼盒" },
+  { src: fashion, en: "Ivory garment box with tissue wrap and ribbon", cn: "配有薄纸与缎带的米白色服装盒" },
+  { src: mailer, en: "Corrugated mailer with a honeycomb paper wrap", cn: "用蜂窝纸缓冲的瓦楞邮寄盒" },
+];
+
 export default function Home() {
   const { lang } = useLang();
   const t = translations[lang].home;
@@ -75,10 +93,10 @@ export default function Home() {
                 href={`/products#${category.slug}`}
                 className="group relative overflow-hidden rounded-2xl bg-stone-100 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl"
               >
-                <div
-                  className="h-56 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                  style={{ backgroundImage: `url('${category.image}')` }}
-                />
+                <div className="relative aspect-square">
+                  <Image src={category.image} alt={category.name} fill sizes="(min-width: 1024px) 33vw, 95vw"
+                    className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
+                </div>
                 <div className="p-6">
                   <span className="text-xs font-bold uppercase tracking-widest text-amber-800">{category.menuName}</span>
                   <h3 className="mt-1 text-2xl font-bold text-primary">{category.name}</h3>
@@ -138,17 +156,26 @@ export default function Home() {
             <h2 className="text-4xl font-bold mt-3 mb-4 text-primary">{t.industries.h2}</h2>
             <p className="text-gray-500">{t.industries.p}</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {t.industries.items.map((ind) => (
-              <div key={ind.name} className="flex gap-5 p-6 rounded-2xl border border-gray-100 hover:border-accent/30 hover:shadow-md transition-all duration-300 group">
-                <span className="text-3xl mt-1 group-hover:scale-110 transition">{ind.icon}</span>
-                <div>
-                  <h4 className="font-bold text-primary text-lg mb-1">{ind.name}</h4>
-                  <p className="text-gray-500 text-sm">{ind.examples}</p>
-                </div>
-              </div>
-            ))}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {t.industries.items.map((ind, index) => {
+              const photo = industryPhotos[index];
+              return (
+                <article key={ind.name} className="overflow-hidden rounded-2xl bg-stone-50">
+                  <div className="relative aspect-[3/2] bg-stone-200">
+                    <Image src={photo.src} alt={photo[lang]} fill placeholder="blur"
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 95vw" className="object-cover" />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="mb-1 text-lg font-bold text-primary">{ind.name}</h3>
+                    <p className="text-sm leading-6 text-stone-600">{ind.examples}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
+          <p className="mt-5 text-center text-xs text-stone-500">
+            {cn ? "图为 AI 生成的包装设计示意，材质与工艺以实物样品为准。" : "AI-generated packaging concepts. Confirm materials and finishes with a physical sample."}
+          </p>
         </ScrollReveal>
       </section>
 
@@ -197,15 +224,12 @@ export default function Home() {
                 ))}
               </ul>
             </ScrollReveal>
-            <ScrollReveal className="md:w-1/2 relative h-[420px] w-full rounded-2xl overflow-hidden" delay={0.15}>
-              <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1542601906897-05ac899ed5f1?w=900&auto=format&fit=crop')" }}
-              />
-              <div className="absolute inset-0 bg-black/30" />
-              <div className="absolute bottom-6 left-6 right-6 grid grid-cols-3 gap-3">
+            <ScrollReveal className="md:w-1/2 relative aspect-[3/2] self-center w-full rounded-2xl overflow-hidden" delay={0.15}>
+              <Image src={kraft} alt={cn ? "牛皮纸折叠盒与抽屉盒" : "Kraft folding carton and matching drawer box"} fill placeholder="blur"
+                sizes="(min-width: 768px) 48vw, 95vw" className="object-cover" />
+              <div className="absolute bottom-3 left-3 right-3 grid grid-cols-3 gap-2">
                 {t.sustainability.badges.map((badge) => (
-                  <div key={badge} className="bg-black/60 backdrop-blur-md border border-white/20 rounded-lg p-3 text-white text-center text-xs font-semibold">
+                  <div key={badge} className="bg-black/60 backdrop-blur-md border border-white/20 rounded-lg px-1 py-2 text-white text-center text-xs font-semibold">
                     {badge}
                   </div>
                 ))}
@@ -219,12 +243,9 @@ export default function Home() {
       <section className="py-24 bg-stone-900 text-white overflow-hidden">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center gap-16">
-            <ScrollReveal className="md:w-1/2 relative h-[400px] w-full rounded-2xl overflow-hidden order-2 md:order-1" delay={0.15}>
-              <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1626127923230-058b8f2dd4ce?q=80&w=2070&auto=format&fit=crop')" }}
-              />
-              <div className="absolute inset-0 bg-black/20" />
+            <ScrollReveal className="md:w-1/2 relative aspect-[3/2] self-center w-full rounded-2xl overflow-hidden order-2 md:order-1" delay={0.15}>
+              <Image src={swatch} alt={cn ? "牛皮纸、布纹纸与不同色彩的纸张样卡" : "Fan of kraft, linen-textured and coloured paper samples"} fill placeholder="blur"
+                sizes="(min-width: 768px) 48vw, 95vw" className="object-cover" />
               <div className="absolute bottom-6 left-6 bg-black/70 backdrop-blur-md border border-white/10 rounded-lg px-4 py-2">
                 <p className="font-mono text-xs tracking-widest text-white/70">{t.materials.sample}</p>
               </div>
