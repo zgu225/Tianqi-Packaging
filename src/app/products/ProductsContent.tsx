@@ -17,7 +17,7 @@ export default function ProductsContent() {
     <main className="min-h-screen pt-24">
       <section className="relative overflow-hidden bg-primary py-24 text-white">
         <Image
-          src="https://images.unsplash.com/photo-1532153955177-f59af40d6472?w=1800&auto=format&fit=crop"
+          src="/products/paper-box/calendar-box/ai-example-01.jpg"
           alt=""
           fill
           priority
@@ -34,8 +34,8 @@ export default function ProductsContent() {
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-gray-300">
               {lang === "cn"
-                ? "大量图片和产品可以先按大类整理，再进入方盒、圆盒、说明书等小类页面单独查看。"
-                : "Organize large image libraries by product type. Start with a major category, then open each subcategory for its own product details, options, and gallery space."}
+                ? "选择产品，比较结构、用途与表面工艺。找到喜欢的款式后，可在详情页直接询价。"
+                : "Compare structures, applications and finishes. Open a product to see design references and request a quote for that style."}
             </p>
           </div>
         </ScrollReveal>
@@ -81,7 +81,7 @@ export default function ProductsContent() {
                           {subcategory.summary}
                         </p>
                         <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary transition group-hover:text-accent">
-                          {lang === "cn" ? "打开产品小类" : "Open product type"}
+                          {lang === "cn" ? "查看详情" : "View details"}
                           <ArrowRight size={15} />
                         </span>
                       </div>
