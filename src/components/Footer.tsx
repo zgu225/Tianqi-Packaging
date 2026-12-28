@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { useLang } from "@/context/LanguageContext";
 import { translations } from "@/lib/translations";
 
@@ -26,10 +26,7 @@ export default function Footer() {
               Tianqi<span className="text-accent">.</span>
             </Link>
             <p className="mt-4 text-gray-400 text-sm leading-relaxed">{t.tagline}</p>
-            <div className="flex gap-4 mt-6">
-              <a href="#" className="text-gray-400 hover:text-accent transition" aria-label="LinkedIn"><Linkedin size={18} /></a>
-              <a href="#" className="text-gray-400 hover:text-accent transition" aria-label="Instagram"><Instagram size={18} /></a>
-            </div>
+
           </div>
 
           <div>
@@ -54,10 +51,7 @@ export default function Footer() {
                 <Mail size={16} className="text-accent shrink-0" />
                 <a href="mailto:info@tianqipackaging.com" className="hover:text-accent transition">info@tianqipackaging.com</a>
               </li>
-              <li className="flex gap-3 items-center">
-                <Phone size={16} className="text-accent shrink-0" />
-                <a href="tel:+8613800000000" className="hover:text-accent transition">+86 138 0000 0000</a>
-              </li>
+
             </ul>
           </div>
         </div>
@@ -65,15 +59,15 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
-          <p>{t.copyright}</p>
+          <p>{t.copyright.replace("2025", String(new Date().getFullYear()))}</p>
           <div className="flex items-center gap-4 flex-wrap justify-center">
             {certifications.map((certification) => (
               <span key={certification} className="border border-white/20 px-2 py-1 rounded">
                 {certification}
               </span>
             ))}
-            <Link href="#" className="hover:text-accent transition">{t.privacyPolicy}</Link>
-            <Link href="#" className="hover:text-accent transition">{t.termsOfService}</Link>
+            <Link href="/#sample-guide" className="hover:text-accent">{lang === "cn" ? "样品确认清单" : "Sample checklist"}</Link>
+            <Link href="/finishes" className="hover:text-accent">{lang === "cn" ? "表面工艺" : "Print finishes"}</Link>
           </div>
         </div>
       </div>

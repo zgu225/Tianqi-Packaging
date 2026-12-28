@@ -62,7 +62,7 @@ export default function Navbar() {
                     Tianqi<span className="text-accent">.</span>
                 </Link>
 
-                <div className="hidden md:flex items-center gap-6">
+                <div className="hidden lg:flex items-center gap-6">
                     <Link href="/" className={`text-sm font-medium transition-colors hover:text-accent ${textColor}`}>
                         {t.introduction}
                     </Link>
@@ -72,7 +72,7 @@ export default function Navbar() {
                             {t.products}
                             <ChevronDown size={14} className="transition-transform group-hover:rotate-180" />
                         </Link>
-                        <div className="invisible absolute left-1/2 top-full w-[720px] -translate-x-1/2 rounded-lg border border-gray-100 bg-white p-6 text-gray-900 opacity-0 shadow-2xl transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                        <div className="invisible absolute -left-32 top-full w-[min(720px,85vw)] rounded-lg border border-gray-100 bg-white p-6 text-gray-900 opacity-0 shadow-2xl transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                             <div className="grid grid-cols-3 gap-6">
                                 {productCategories.map((category) => (
                                     <div key={category.slug}>
@@ -104,13 +104,13 @@ export default function Navbar() {
                     <LangToggle scrolled={isScrolled} />
                 </div>
 
-                <button className="md:hidden text-accent" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+                <button aria-label={lang === "cn" ? "导航菜单" : "Navigation menu"} aria-expanded={isMobileMenuOpen} className={isHomeTop ? "lg:hidden text-accent" : "lg:hidden text-primary"} onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
                     {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
                 </button>
             </div>
 
             {isMobileMenuOpen && (
-                <div className="absolute top-full left-0 w-full bg-white shadow-lg py-6 px-6 md:hidden flex flex-col gap-4">
+                <div className="absolute top-full left-0 w-full max-h-[75dvh] overflow-y-auto bg-white shadow-lg py-6 px-6 lg:hidden flex flex-col gap-4">
                     <Link href="/" className="text-gray-800 font-medium hover:text-accent" onClick={() => setIsMobileMenuOpen(false)}>
                         {t.introduction}
                     </Link>
