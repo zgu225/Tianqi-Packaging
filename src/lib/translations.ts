@@ -14,9 +14,9 @@ export const translations = {
     home: {
       hero: {
         badge: "Factory Direct · Dongguan, China",
-        h1a: "Packaging That Makes",
-        h1b: "Brands Unforgettable",
-        p: "Custom paper packaging manufactured in Guangdong and shipped to 30+ countries. FSC-certified. Sample-first. Export-ready.",
+        h1a: "Custom Paper Boxes,",
+        h1b: "Cards & Stationery",
+        p: "Choose a structure, compare finishes and review a sample before production. Orders start at 100 pieces, depending on materials and design.",
         cta1: "Get a Free Quote",
         cta2: "View All Products",
         scroll: "Scroll",
@@ -29,8 +29,8 @@ export const translations = {
       ],
       products: {
         tagline: "Our Products",
-        h2: "Three Product Families. Clear Subcategories.",
-        p: "Browse our current catalogue structure: Paper Box, Card Decks, and Stationery, each organized into focused product subcategories.",
+        h2: "What are you making?",
+        p: "Explore gift boxes with fitted inserts, custom decks with matching cases, and printed stationery for your brand.",
         learnMore: "View category →",
         browseCta: "Browse Full Product Catalogue",
         items: [
@@ -106,21 +106,12 @@ export const translations = {
           "Soft-Touch & Matte Lamination Papers — premium tactile finish",
         ],
       },
-      testimonials: {
-        tagline: "Client Stories",
-        h2: "Trusted by Brands Worldwide",
-        items: [
-          { quote: "Tianqi exceeded our expectations on quality and turnaround. The foil-embossed logo on our gift boxes is absolutely flawless — our customers notice every detail.", author: "Sarah Mitchell", company: "Botanica Skincare, United Kingdom", rating: 5 },
-          { quote: "We've worked with many Chinese suppliers. Tianqi is the only one that consistently delivers bulk production that matches the approved sample. That reliability is rare.", author: "Marcus Reyes", company: "Elevate Spirits Co., United States", rating: 5 },
-          { quote: "The FSC certification was exactly what we needed for our European retail partners. Communication is excellent and the packaging design team really understood our brief.", author: "Lena Hoffmann", company: "NordStyle GmbH, Germany", rating: 5 },
-        ],
-      },
       faq: { tagline: "FAQ", h2: "Common Questions" },
       cta: {
         h2: "Ready to Elevate Your Packaging?",
         p: "Tell us about your project. We'll respond within 24 hours with a custom recommendation and preliminary quote.",
         cta1: "Get a Free Quote",
-        cta2: "Request a Sample Kit",
+        cta2: "Request a Sample",
       },
     },
 
@@ -239,18 +230,13 @@ export const translations = {
         emailPlaceholder: "jane@yourbrand.com", countryPlaceholder: "United Kingdom",
         messagePlaceholder: "Tell us about your product: dimensions, materials you have in mind, special requirements, timeline, or any reference images you'll attach...",
         productDefault: "Select a product type", quantityDefault: "Select a quantity range",
-        productOptions: ["Rigid Gift Boxes", "Folding Cartons", "Paper Shopping Bags", "Mailer Boxes", "Specialty / Custom Shapes", "Eco Kraft Packaging", "Not sure yet — need advice"],
-        quantityOptions: ["Under 100 units (sampling only)", "100–500 units", "500–2,000 units", "2,000–10,000 units", "10,000+ units"],
-        submitButton: "Submit Inquiry", sendingButton: "Sending…",
-        successTitle: "Inquiry Sent!", successMsg: "Your email client should have opened with your inquiry. We'll respond within 24 hours.",
-        resubmit: "Submit another inquiry",
-        privacyNote: "By submitting you agree to our Privacy Policy. We respond to all inquiries within 24 business hours.",
+        quantityOptions: ["Under 100 units (sampling only)", "100–500 units", "501–2,000 units", "2,001–9,999 units", "10,000+ units"],
       },
       sidebar: {
         contactTitle: "Contact Information",
         emailLabel: "Email", whatsappLabel: "WhatsApp", phoneLabel: "Phone / WeChat",
         hoursLabel: "Business Hours", addressLabel: "Factory Address",
-        hours: "Mon–Fri, 9AM–6PM CST",
+        hours: "Mon–Fri, 9am–6pm (UTC+8)",
         address: ["Tianqi Industrial Park,", "Dongguan, Guangdong,", "China 523000"],
         responseTitle: "Our Response Promise",
         response24: "First response with initial pricing",
@@ -266,6 +252,9 @@ export const translations = {
       { q: "How long does production take?", a: "Standard bulk production takes about 20–25 days after the sample, artwork, and order details are confirmed." },
       { q: "Can I make a sample before bulk production?", a: "Yes. We can make a digital sample before bulk production so you can check the structure, artwork placement, color direction, and overall presentation first." },
       { q: "Can you handle international shipping and customs clearance?", a: "Yes. We can help arrange international shipping and customs clearance, including export documents and logistics coordination according to your destination and trade terms." },
+      { q: "What should I include in a quote request?", a: "Share the product size in millimetres, quantity per design, delivery city and target arrival date. For decks, include the card count. For notebooks, include the page count and binding preference." },
+      { q: "How do I choose between a rigid box and a folding carton?", a: "Consider a rigid box for a gift set with a fitted insert. A folding carton can ship flat and takes less storage space before packing. Share the product weight and how it will be shipped so we can assess the fit." },
+      { q: "Can I ask for advice without finished artwork?", a: "Start with a sketch or reference photo and the product dimensions. Confirm the structure and dieline before placing final artwork, especially near folds and cut edges." },
     ],
 
     footer: {
@@ -297,9 +286,9 @@ export const translations = {
     home: {
       hero: {
         badge: "工厂直供 · 广东东莞",
-        h1a: "专属包装，让您的",
-        h1b: "品牌深入人心",
-        p: "我们生产的定制纸质包装远销30余国，FSC认证、样品先行、出口无忧。",
+        h1a: "定制纸盒、卡牌",
+        h1b: "与纸品文具",
+        p: "从选盒型、挑纸张到确认样品，按产品尺寸与用途定制。100 件起订，具体数量视结构、材料和工艺而定。",
         cta1: "免费获取报价",
         cta2: "查看全部产品",
         scroll: "向下滑动",
@@ -312,8 +301,8 @@ export const translations = {
       ],
       products: {
         tagline: "产品中心",
-        h2: "三大产品目录，清晰分类",
-        p: "当前产品目录按 Paper Box、Card Decks、Stationery 三大类整理，每个大类下再细分具体产品小类。",
+        h2: "您想定制什么？",
+        p: "为礼品选择合适的盒型与内托，为卡牌搭配套盒，或定制笔记本、信封与说明书。",
         learnMore: "查看大类 →",
         browseCta: "浏览完整产品目录",
         items: [
@@ -389,21 +378,12 @@ export const translations = {
           "柔软触感及哑光覆膜纸——高端触觉体验",
         ],
       },
-      testimonials: {
-        tagline: "客户见证",
-        h2: "全球品牌的信赖之选",
-        items: [
-          { quote: "天启完全超越了我们的预期，无论品质还是交货速度。礼盒上的烫金浮雕LOGO精美绝伦——我们的客户无不注意到每一个细节。", author: "Sarah Mitchell", company: "Botanica Skincare，英国", rating: 5 },
-          { quote: "我们合作过很多中国供应商，天启是唯一能够持续做到批量交货与确认样品完全一致的厂家，这种可靠性实属难得。", author: "Marcus Reyes", company: "Elevate Spirits Co.，美国", rating: 5 },
-          { quote: "FSC认证正是我们欧洲零售合作伙伴所需要的。沟通高效顺畅，包装设计团队真正理解了我们的品牌需求。", author: "Lena Hoffmann", company: "NordStyle GmbH，德国", rating: 5 },
-        ],
-      },
       faq: { tagline: "常见问题", h2: "常见问题解答" },
       cta: {
         h2: "准备好提升您的包装品质了吗？",
         p: "告知我们您的项目详情，我们将在24小时内提供定制建议及初步报价。",
         cta1: "免费获取报价",
-        cta2: "索取样品册",
+        cta2: "申请打样",
       },
     },
 
@@ -522,12 +502,7 @@ export const translations = {
         emailPlaceholder: "zhangsan@brand.com", countryPlaceholder: "中国",
         messagePlaceholder: "请描述您的产品信息：尺寸规格、意向材料、特殊要求、交货时间，或您将附上的参考图片...",
         productDefault: "请选择产品类型", quantityDefault: "请选择数量范围",
-        productOptions: ["硬质礼盒", "折叠纸盒", "纸质手提袋", "电商邮寄盒", "异形/定制包装", "环保牛皮纸包装", "暂不确定，需要建议"],
-        quantityOptions: ["100个以下（仅打样）", "100–500个", "500–2,000个", "2,000–10,000个", "10,000个以上"],
-        submitButton: "提交询盘", sendingButton: "发送中…",
-        successTitle: "询盘已发送！", successMsg: "您的邮件客户端应已打开含询盘内容的邮件，我们将在24小时内回复。",
-        resubmit: "重新提交询盘",
-        privacyNote: "提交即表示您同意我们的隐私政策，我们将在24个工作小时内回复所有询盘。",
+        quantityOptions: ["100个以下（仅打样）", "100–500个", "501–2,000个", "2,001–9,999个", "10,000个以上"],
       },
       sidebar: {
         contactTitle: "联系方式",
@@ -549,6 +524,9 @@ export const translations = {
       { q: "生产周期是多久？", a: "批量生产周期通常为20-25天，从样品、设计稿和订单细节确认后开始计算。" },
       { q: "批量下单前可以先做样品吗？", a: "可以。批量生产前可以先做数码样，方便确认结构、图案位置、颜色方向和整体展示效果。" },
       { q: "你们可以负责国际运输和清关吗？", a: "可以。我们可以协助安排国际运输和清关，包括出口文件、物流协调，以及根据目的地和贸易条款匹配运输方案。" },
+      { q: "询价时需要提供哪些信息？", a: "请注明产品尺寸（毫米）、每款数量、收货城市和期望到货日期。卡牌请注明每副张数，笔记本请注明页数和装订偏好。" },
+      { q: "硬质礼盒与折叠纸盒怎么选？", a: "需要用内托固定多件产品的礼品套装，可以考虑硬质礼盒。折叠纸盒可平铺运输，组装前占用的仓储空间较少。请说明产品重量和运输方式，方便判断结构是否合适。" },
+      { q: "还没有定稿，可以先咨询吗？", a: "可以先提供草图或参考照片和产品尺寸。建议确认结构和刀模图后再排版，尤其要注意折线和裁切边缘附近的文字与图案。" },
     ],
 
     footer: {
