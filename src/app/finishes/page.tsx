@@ -1,5 +1,6 @@
 "use client";
 
+import FinishPreview from "./FinishPreview";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, ShieldCheck } from "lucide-react";
@@ -340,24 +341,14 @@ export default function FinishesPage() {
 
   return (
     <main className="min-h-screen bg-stone-50 pt-24">
-      <section className="bg-primary py-20 text-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl">
-            <p className="text-sm font-bold uppercase tracking-widest text-accent">
-              {t.eyebrow}
-            </p>
-            <h1 className="mt-4 text-4xl font-bold leading-tight md:text-6xl">
-              {t.title}
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-gray-300">
-              {t.intro}
-            </p>
-          </div>
-        </div>
-      </section>
+      <FinishPreview processes={finishProcesses} />
 
-      <section className="py-16">
+      <section className="pb-16">
         <div className="container mx-auto px-6">
+          <details>
+          <summary className="mb-6 cursor-pointer border-t border-stone-300 pt-6 text-lg font-semibold">
+            {lang === "cn" ? "查看工艺参考图库与来源" : "View finish references and credits"}
+          </summary>
           <div className="mb-8 flex flex-col gap-5 rounded-lg border border-amber-200 bg-amber-50 p-5 text-amber-950 md:flex-row md:items-start">
             <ShieldCheck className="mt-1 shrink-0 text-amber-600" size={22} />
             <p className="text-sm leading-relaxed">{t.sourceNote}</p>
@@ -430,6 +421,7 @@ export default function FinishesPage() {
             ))}
           </div>
 
+          </details>
           <div className="mt-12 rounded-lg bg-primary p-8 text-white md:flex md:items-center md:justify-between md:gap-8">
             <div className="max-w-2xl">
               <h2 className="text-2xl font-bold">{t.moreTitle}</h2>
