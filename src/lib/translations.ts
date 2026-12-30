@@ -417,7 +417,7 @@ export const translations = {
 
     aboutPage: {
       hero: {
-        tagline: "关于天启",
+        tagline: "关于天奇",
         h1: "以纸为本的工厂，以信任为基的团队",
         p: "自2013年起，我们逐一打磨每一件包装——服务于30余国的独立品牌、全球零售巨头及跨境电商平台。",
       },
@@ -430,7 +430,7 @@ export const translations = {
       story: {
         tagline: "我们的故事",
         h2: "从一间作坊到全球工厂",
-        p1: "天启包装创立于2013年，最初仅有一台印刷机和八名员工。我们的创业初心很简单：纸质包装不应沦为普通商品，每一只盒子、每一个袋子都代表着品牌与消费者的第一次实体接触。",
+        p1: "天奇包装创立于2013年，最初仅有一台印刷机和八名员工。我们的创业初心很简单：纸质包装不应沦为普通商品，每一只盒子、每一个袋子都代表着品牌与消费者的第一次实体接触。",
         p2: "此后十年，我们稳步深耕——引入结构工程师、扩建印刷车间、全球采购顶级纸材，并积累了覆盖30余国的出口经验。",
         p3: "如今我们在东莞拥有15,000平方米厂区，位于中国顶级包装制造中心之一，200余名专业人员负责从结构设计到货运协调的全流程服务。",
       },
@@ -509,7 +509,7 @@ export const translations = {
         emailLabel: "电子邮箱", whatsappLabel: "WhatsApp", phoneLabel: "电话/微信",
         hoursLabel: "工作时间", addressLabel: "工厂地址",
         hours: "周一至周五，9:00–18:00（北京时间）",
-        address: ["天启工业园，", "广东省东莞市，", "中国 523000"],
+        address: ["广东省东莞市，", "中国 523000"],
         responseTitle: "我们的响应承诺",
         response24: "首次响应及初步报价",
         response48: "详细报价及材料建议",
@@ -539,7 +539,7 @@ export const translations = {
         { name: "资质认证", href: "/about#certifications" },
         { name: "联系我们", href: "/contact" },
       ],
-      copyright: "© 2025 天启包装有限公司 版权所有",
+      copyright: "© 2025 天奇包装有限公司 版权所有",
       privacyPolicy: "隐私政策",
       termsOfService: "服务条款",
     },
