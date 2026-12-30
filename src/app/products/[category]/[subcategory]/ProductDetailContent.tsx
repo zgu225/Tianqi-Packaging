@@ -1,5 +1,6 @@
 "use client";
 
+import { ManualExplorer, PrintNote } from "./PrintDetails";
 import { designs } from "./designs";
 import Image from "next/image";
 import Link from "next/link";
@@ -132,6 +133,7 @@ export default function ProductDetailContent({
         </div>
       </section>
 
+      {subcategory.slug === "instruction-manual" && <ManualExplorer cn={lang === "cn"} />}
       <section id="gallery" className="scroll-mt-20 bg-white py-9">
         <div className="container mx-auto px-6">
           <div className="mb-8 max-w-2xl">
@@ -166,6 +168,7 @@ export default function ProductDetailContent({
                   <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-1 text-xs text-white">#{ref}</span>
                 </div>
                 <h3 className="px-3 pt-3 text-sm font-semibold text-[#103d42] sm:text-base">{name}</h3>
+                <PrintNote slug={subcategory.slug} id={ref} cn={lang === "cn"} />
                 <Link href={`/contact?product=${subcategory.slug}&ref=${ref}`} className="mt-auto flex items-center justify-between gap-1 p-3 text-xs font-medium text-teal-800 hover:bg-[#eaf4f1] sm:text-sm">
                   {lang === "cn" ? "按此款询价" : "Quote this design"} <ArrowRight size={16}/>
                 </Link>
