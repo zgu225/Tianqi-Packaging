@@ -14,6 +14,22 @@ type ProductDetailContentProps = {
   galleryImages: Array<{ src: string; alt: string }>;
 };
 
+// Illustrative dimensions only. Gallery images are not to scale.
+const exampleSizes: Record<string, string[]> = {
+  "cosmetics-box": ["45 × 45 × 120", "180 × 120 × 50", "240 × 180 × 80"],
+  "watch-box": ["100 × 100 × 75", "160 × 110 × 80", "250 × 70 × 40"],
+  "jewelry-box": ["50 × 50 × 40", "90 × 90 × 35", "220 × 55 × 30"],
+  "gifts-box": ["100 × 100 × 60", "200 × 150 × 80", "300 × 220 × 100"],
+  "electronics-box": ["90 × 90 × 45", "160 × 90 × 45", "220 × 160 × 70"],
+  "calendar-box": ["240 × 180 × 50", "300 × 300 × 70", "400 × 300 × 90"],
+  "tarot-cards": ["60 × 100", "70 × 120", "80 × 140"],
+  "playing-cards": ["57 × 89", "63 × 88", "70 × 100"],
+  notebook: ["90 × 140", "148 × 210", "210 × 297"],
+  "diy-cards": ["100 × 150", "140 × 140", "148 × 210"],
+  envelope: ["110 × 220", "114 × 162", "162 × 229"],
+  "instruction-manual": ["74 × 105", "105 × 148", "148 × 210"],
+};
+
 const pageCopy = {
   en: {
     back: "Back to Products",
@@ -21,7 +37,7 @@ const pageCopy = {
     galleryTag: "Product Gallery",
     examples: "Examples",
     galleryText:
-      "These AI-generated concepts illustrate design options. Include the reference number in your inquiry and confirm materials and colours with a sample.",
+      "Compare designs and shapes below. These AI concepts are not to scale. Choose a reference and specify your own dimensions when requesting a quote.",
     briefTag: "Product Brief",
     briefTitle: "Custom Scope",
     oem: "OEM / ODM",
@@ -43,7 +59,7 @@ const pageCopy = {
     galleryTag: "产品图库",
     examples: "案例展示",
     galleryText:
-      "以下 AI 生成的设计示意图供选型参考。询价时可注明图片编号，实际材质与颜色请以确认样为准。",
+      "可对比不同设计和外形。以下 AI 示意图不按实际比例展示，询价时可选定款式并填写所需尺寸。",
     briefTag: "产品概要",
     briefTitle: "定制范围",
     oem: "OEM / ODM",
@@ -68,60 +84,44 @@ export default function ProductDetailContent({
   const { lang } = useLang();
   const copy = pageCopy[lang];
   const { category, subcategory } = getLocalizedProductSubcategoryResult(product, lang);
+  const sizes = exampleSizes[subcategory.slug];
   const siblingSubcategories = category.subcategories.filter(
     (item) => item.slug !== subcategory.slug,
   );
 
   return (
     <main className="min-h-screen pt-20">
-      <section className="bg-[#eaf4f1] py-12">
-        <div className="container mx-auto px-6">
-          <Link
-            href="/products"
-            className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent"
-          >
-            <ArrowLeft size={16} />
-            {copy.back}
+      <section className="bg-[#eaf4f1] py-7 md:py-10">
+        <div className="container mx-auto px-5 md:px-6">
+          <Link href="/products" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-800 hover:underline">
+            <ArrowLeft size={16} /> {copy.back}
           </Link>
-
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+          <div className="mt-5 grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
             <div>
-              <p className="text-sm font-bold uppercase tracking-widest text-teal-800">
-                {category.name}
-              </p>
-              <h1 className="mt-3 text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-[#103d42]">
-                {subcategory.name}
-              </h1>
-              <p className="mt-6 text-lg leading-relaxed text-gray-600">
-                {subcategory.description}
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href={`/contact?product=${subcategory.slug}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#103d42] px-7 py-3 text-sm font-semibold text-white transition hover:bg-accent hover:text-accent-foreground"
-                >
-                  {copy.quote}
-                  <ArrowRight size={16} />
+              <h1 className="text-3xl font-bold tracking-tight text-[#103d42] md:text-5xl">{subcategory.name}</h1>
+              <p className="mt-3 text-gray-600">{subcategory.summary}</p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link href={`/contact?product=${subcategory.slug}`} className="inline-flex items-center gap-2 rounded-full bg-[#103d42] px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800">
+                  {copy.quote} <ArrowRight size={16} />
                 </Link>
-                <Link href={`/contact?intent=sample&product=${subcategory.slug}`} className="rounded-full border border-[#103d42] px-6 py-3 text-center text-sm font-semibold text-[#103d42] hover:bg-white">
-                  {lang==="cn" ? "申请打样" : "Request a sample"}
+                <Link href={`/contact?intent=sample&product=${subcategory.slug}`} className="rounded-full border border-[#103d42] px-5 py-3 text-sm font-semibold text-[#103d42] hover:bg-white">
+                  {lang === "cn" ? "申请打样" : "Request a sample"}
                 </Link>
               </div>
             </div>
-
-            <a href="#gallery" className="group relative mx-auto block aspect-square w-full max-w-lg overflow-hidden rounded-2xl bg-stone-200">
-              <Image src={subcategory.image} alt={subcategory.name} fill priority
-                sizes="(min-width: 560px) 512px, 94vw"
-                className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
-              <span className="absolute bottom-4 left-4 rounded-full bg-primary/90 px-4 py-2 text-sm font-medium text-white">
-                {lang === "cn" ? "查看设计参考" : "View design concepts"} · {galleryImages.length} ↓
-              </span>
-            </a>
+            <div className="rounded-2xl bg-white p-5">
+              <BriefColumn title={copy.structuresList} items={subcategory.options} />
+              {sizes && (
+                <div className="mt-4 border-t border-stone-100 pt-4">
+                  <BriefColumn title={lang === "cn" ? "尺寸示例（毫米，可定制）" : "Example sizes (mm) · Custom sizes available"} items={sizes} />
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="gallery" className="scroll-mt-20 bg-white py-16">
+      <section id="gallery" className="scroll-mt-20 bg-white py-9">
         <div className="container mx-auto px-6">
           <div className="mb-8 max-w-2xl">
             <p className="text-sm font-bold uppercase tracking-widest text-teal-800">
@@ -133,30 +133,24 @@ export default function ProductDetailContent({
             <p className="mt-3 text-gray-500">{copy.galleryText}</p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 xl:gap-5">
             {galleryImages.map((image, index) => (
               <article key={image.src} className="overflow-hidden rounded-2xl border border-stone-200">
-              <a
-                href={image.src}
-                target="_blank"
-                rel="noreferrer"
-                className="group relative block overflow-hidden bg-stone-100"
-              >
-                <div className="relative aspect-square">
+                <div className="relative aspect-square bg-stone-100">
                   <Image
                     src={image.src}
                     alt={`${subcategory.name} #${index + 1}`}
                     fill
-                    className="object-cover transition duration-700 group-hover:scale-105"
-                    quality={82}
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    priority={index < 2}
+                    className="object-contain"
+                    quality={88}
+                    sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                   />
-                  <span className="absolute bottom-3 left-3 rounded bg-black/75 px-2 py-1 text-xs text-white">#{index + 1}</span>
+                  <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-1 text-xs text-white">#{index + 1}</span>
                 </div>
-              </a>
-              <Link href={`/contact?product=${subcategory.slug}&ref=${index+1}`} className="flex items-center justify-between gap-1 p-4 text-sm font-semibold text-[#103d42] hover:bg-[#eaf4f1]">
-                {lang==="cn" ? "按此款询价" : "Quote this design"} <ArrowRight size={16}/>
-              </Link>
+                <Link href={`/contact?product=${subcategory.slug}&ref=${index+1}`} className="flex items-center justify-between gap-1 p-3 text-xs sm:text-sm font-semibold text-[#103d42] hover:bg-[#eaf4f1]">
+                  {lang==="cn" ? "按此款询价" : "Quote this design"} <ArrowRight size={16}/>
+                </Link>
               </article>
             ))}
           </div>
@@ -164,20 +158,13 @@ export default function ProductDetailContent({
       </section>
 
       <section className="container mx-auto px-6">
-            <ProductBriefPanel
-              applications={subcategory.applications}
-              copy={copy}
-              finishes={subcategory.finishes}
-              options={subcategory.options}
-            />
-      </section>
-
-      <section className="bg-white py-20">
-        <div className="container mx-auto grid gap-10 px-6 lg:grid-cols-3">
-          <DetailList title={copy.applicationsList} items={subcategory.applications} />
-          <DetailList title={copy.structuresList} items={subcategory.options} />
-          <DetailList title={copy.finishesList} items={subcategory.finishes} />
-        </div>
+        <p className="mb-6 max-w-3xl leading-relaxed text-gray-600">{subcategory.description}</p>
+        <ProductBriefPanel
+          applications={subcategory.applications}
+          copy={copy}
+          finishes={subcategory.finishes}
+          options={subcategory.options}
+        />
       </section>
 
       <section className="bg-stone-50 py-20">
@@ -200,7 +187,7 @@ export default function ProductDetailContent({
             </Link>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
             {siblingSubcategories.map((item) => (
               <Link
                 key={item.slug}
@@ -212,13 +199,12 @@ export default function ProductDetailContent({
                     src={item.image}
                     alt={item.name}
                     fill
-                    className="object-cover transition duration-700 group-hover:scale-105"
+                    className="object-contain"
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   />
                 </div>
                 <div className="p-5">
                   <h3 className="font-bold text-primary">{item.name}</h3>
-                  <p className="mt-2 text-sm text-gray-500">{item.summary}</p>
                 </div>
               </Link>
             ))}
@@ -302,22 +288,6 @@ function BriefColumn({ title, items }: { title: string; items: string[] }) {
           </span>
         ))}
       </div>
-    </div>
-  );
-}
-
-function DetailList({ title, items }: { title: string; items: string[] }) {
-  return (
-    <div className="rounded-lg border border-gray-100 bg-white p-7 shadow-sm">
-      <h2 className="text-lg font-bold text-primary">{title}</h2>
-      <ul className="mt-5 space-y-3">
-        {items.map((item) => (
-          <li key={item} className="flex gap-3 text-sm text-gray-600">
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-            {item}
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
