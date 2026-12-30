@@ -73,8 +73,8 @@ export default function ProductDetailContent({
   );
 
   return (
-    <main className="min-h-screen pt-24">
-      <section className="bg-stone-50 py-16">
+    <main className="min-h-screen pt-20">
+      <section className="bg-[#eaf4f1] py-12">
         <div className="container mx-auto px-6">
           <Link
             href="/products"
@@ -86,10 +86,10 @@ export default function ProductDetailContent({
 
           <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
             <div>
-              <p className="text-sm font-bold uppercase tracking-widest text-accent">
+              <p className="text-sm font-bold uppercase tracking-widest text-teal-800">
                 {category.name}
               </p>
-              <h1 className="mt-3 text-5xl font-bold leading-tight text-primary">
+              <h1 className="mt-3 text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-[#103d42]">
                 {subcategory.name}
               </h1>
               <p className="mt-6 text-lg leading-relaxed text-gray-600">
@@ -98,10 +98,13 @@ export default function ProductDetailContent({
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href={`/contact?product=${subcategory.slug}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white transition hover:bg-accent hover:text-accent-foreground"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#103d42] px-7 py-3 text-sm font-semibold text-white transition hover:bg-accent hover:text-accent-foreground"
                 >
                   {copy.quote}
                   <ArrowRight size={16} />
+                </Link>
+                <Link href={`/contact?intent=sample&product=${subcategory.slug}`} className="rounded-full border border-[#103d42] px-6 py-3 text-center text-sm font-semibold text-[#103d42] hover:bg-white">
+                  {lang==="cn" ? "申请打样" : "Request a sample"}
                 </Link>
               </div>
             </div>
@@ -121,7 +124,7 @@ export default function ProductDetailContent({
       <section id="gallery" className="scroll-mt-20 bg-white py-16">
         <div className="container mx-auto px-6">
           <div className="mb-8 max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-widest text-accent">
+            <p className="text-sm font-bold uppercase tracking-widest text-teal-800">
               {copy.galleryTag}
             </p>
             <h2 className="mt-2 text-2xl font-bold text-primary md:text-3xl">
@@ -132,12 +135,12 @@ export default function ProductDetailContent({
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {galleryImages.map((image, index) => (
+              <article key={image.src} className="overflow-hidden rounded-2xl border border-stone-200">
               <a
-                key={image.src}
                 href={image.src}
                 target="_blank"
                 rel="noreferrer"
-                className="group relative overflow-hidden rounded-lg bg-stone-100 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                className="group relative block overflow-hidden bg-stone-100"
               >
                 <div className="relative aspect-square">
                   <Image
@@ -151,6 +154,10 @@ export default function ProductDetailContent({
                   <span className="absolute bottom-3 left-3 rounded bg-black/75 px-2 py-1 text-xs text-white">#{index + 1}</span>
                 </div>
               </a>
+              <Link href={`/contact?product=${subcategory.slug}&ref=${index+1}`} className="flex items-center justify-between gap-1 p-4 text-sm font-semibold text-[#103d42] hover:bg-[#eaf4f1]">
+                {lang==="cn" ? "按此款询价" : "Quote this design"} <ArrowRight size={16}/>
+              </Link>
+              </article>
             ))}
           </div>
         </div>
@@ -177,7 +184,7 @@ export default function ProductDetailContent({
         <div className="container mx-auto px-6">
           <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-sm font-bold uppercase tracking-widest text-accent">
+              <p className="text-sm font-bold uppercase tracking-widest text-teal-800">
                 {copy.moreIn} {category.menuName}
               </p>
               <h2 className="mt-2 text-3xl font-bold text-primary">
@@ -237,7 +244,7 @@ function ProductBriefPanel({
     <div className="rounded-lg border border-primary/10 bg-white p-6 shadow-xl shadow-black/5">
       <div className="flex items-center justify-between gap-4 border-b border-gray-100 pb-5">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-accent">
+          <p className="text-xs font-bold uppercase tracking-widest text-teal-800">
             {copy.briefTag}
           </p>
           <h2 className="mt-2 text-2xl font-bold text-primary">
