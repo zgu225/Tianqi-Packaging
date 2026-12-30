@@ -92,17 +92,21 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    const originalNav = pathname === "/finishes";
     const navLinks = [
+        ...originalNav ? [] : [
+            { name: lang === "cn" ? "行业方案" : "Industries", href: "/#industries" },
+            { name: lang === "cn" ? "定制流程" : "Services", href: "/#services" },
+        ],
         { name: t.finishes, href: "/finishes" },
         { name: t.about, href: "/about" },
-        { name: t.contact, href: "/contact" },
+        ...(originalNav ? [{ name: t.contact, href: "/contact" }] : []),
     ];
 
-    const isHomeTop = pathname === "/" && !isScrolled;
-    const textColor = isHomeTop ? "text-white" : "text-gray-900";
+    const textColor = "text-gray-900";
 
-    const LangToggle = ({ scrolled }: { scrolled: boolean }) => (
-        <div className={`flex items-center gap-0.5 rounded-full border p-0.5 ${scrolled || !isHomeTop ? "border-gray-200" : "border-white/30"}`}>
+    const LangToggle = () => (
+        <div className={`flex items-center gap-0.5 rounded-full border p-0.5 border-gray-200`}>
             {(["en", "cn"] as const).map((l) => (
                 <button
                     key={l}
@@ -110,9 +114,7 @@ export default function Navbar() {
                     className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase transition-all ${
                         lang === l
                             ? "bg-accent text-primary"
-                            : scrolled || !isHomeTop
-                              ? "text-gray-400 hover:text-gray-700"
-                              : "text-white/60 hover:text-white"
+                            : "text-gray-400 hover:text-gray-700"
                     }`}
                 >
                     {l.toUpperCase()}
@@ -124,30 +126,33 @@ export default function Navbar() {
     return (
         <nav
             className={`fixed w-full z-50 transition-all duration-300 ${
-                isScrolled ? "bg-white/90 backdrop-blur-md shadow-sm py-4" : "bg-transparent py-6"
+                !originalNav ? "bg-white border-b border-stone-100 shadow-sm" : isScrolled ? "bg-white/90 backdrop-blur-md shadow-sm py-4" : "bg-transparent py-6"
             }`}
         >
-            <div className="container mx-auto px-6 flex justify-between items-center">
-                <Link href="/" className={`text-2xl font-bold tracking-tighter ${isHomeTop ? "text-white" : "text-primary"}`}>
-                    Tianqi<span className="text-accent">.</span>
+            <div className={originalNav ? "container mx-auto px-6 flex justify-between items-center" : "mx-auto flex h-20 max-w-[1560px] items-center justify-between px-6 text-[#103d42] sm:px-10 lg:px-[5%]"}>
+                <Link href="/" className="text-2xl font-bold tracking-tighter text-primary">
+                    {originalNav ? <>Tianqi<span className="text-accent">.</span></> :
+                      <span className="inline-flex items-center gap-2 text-[#103d42]"><span className="text-3xl">Tianqi<span className="text-amber-500">.</span></span><span className="hidden text-[10px] font-bold uppercase tracking-[.15em] sm:inline">Packaging</span></span>}
                 </Link>
 
-                <div className="hidden lg:flex items-center gap-6">
+                <div className={originalNav ? "hidden lg:flex items-center gap-6" : "hidden lg:flex items-center gap-4 xl:gap-6"}>
                     <Link href="/" className={`text-sm font-medium transition-colors hover:text-accent ${textColor}`}>
-                        {t.introduction}
+                        {originalNav ? t.introduction : (lang === "cn" ? "首页" : "Home")}
                     </Link>
 
-                    <ProductMenu light={isHomeTop} />
+                    <ProductMenu />
 
                     {navLinks.map((link) => (
                         <Link key={link.name} href={link.href} className={`text-sm font-medium transition-colors hover:text-accent ${textColor}`}>
                             {link.name}
                         </Link>
                     ))}
-                    <LangToggle scrolled={isScrolled} />
+                    <LangToggle />
+                    {!originalNav && <Link href="/contact" className="rounded-full bg-[#103d42] px-5 py-3 text-sm font-semibold text-white hover:bg-[#246165]">{t.getQuote} →</Link>}
                 </div>
 
-                <button aria-label={lang === "cn" ? "导航菜单" : "Navigation menu"} aria-expanded={isMobileMenuOpen} className={isHomeTop ? "lg:hidden text-accent" : "lg:hidden text-primary"} onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+                {!originalNav && <Link href="/contact" onClick={()=>setIsMobileMenuOpen(false)} className="ml-auto mr-4 rounded-full bg-[#103d42] px-4 py-2.5 text-sm font-semibold text-white lg:hidden">{t.getQuote}</Link>}
+                <button aria-label={lang === "cn" ? "导航菜单" : "Navigation menu"} aria-expanded={isMobileMenuOpen} className="lg:hidden text-primary" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
                     {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
                 </button>
             </div>
@@ -155,7 +160,7 @@ export default function Navbar() {
             {isMobileMenuOpen && (
                 <div className="absolute top-full left-0 w-full max-h-[75dvh] overflow-y-auto bg-white shadow-lg py-6 px-6 lg:hidden flex flex-col gap-4">
                     <Link href="/" className="text-gray-800 font-medium hover:text-accent" onClick={() => setIsMobileMenuOpen(false)}>
-                        {t.introduction}
+                        {originalNav ? t.introduction : (lang === "cn" ? "首页" : "Home")}
                     </Link>
                     <ProductMenu mobile onNavigate={() => setIsMobileMenuOpen(false)} />
                     {navLinks.map((link) => (
@@ -164,7 +169,7 @@ export default function Navbar() {
                         </Link>
                     ))}
                     <div className="pt-2 border-t border-gray-100">
-                        <LangToggle scrolled={true} />
+                        <LangToggle />
                     </div>
                 </div>
             )}

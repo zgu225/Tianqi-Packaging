@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Mail, MapPin } from "lucide-react";
 import { useLang } from "@/context/LanguageContext";
@@ -7,10 +8,11 @@ import { translations } from "@/lib/translations";
 
 export default function Footer() {
   const { lang } = useLang();
+  const original = usePathname() === "/finishes";
   const t = translations[lang].footer;
   const address =
     lang === "cn"
-      ? "中国广东省东莞市天启工业园 523000"
+      ? "中国广东省东莞市 523000"
       : "Tianqi Industrial Park, Dongguan, Guangdong, China 523000";
   const certifications =
     lang === "cn"
@@ -18,7 +20,7 @@ export default function Footer() {
       : ["FSC® Certified", "ISO 9001", "SGS Verified"];
 
   return (
-    <footer className="bg-primary text-white">
+    <footer className={original ? "bg-primary text-white" : "bg-[#102f36] text-white"}>
       <div className="container mx-auto px-6 py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.2fr_0.9fr_1.2fr]">
           <div>
@@ -32,6 +34,11 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-6 text-sm uppercase tracking-widest text-gray-300">{t.companyTitle}</h4>
             <ul className="space-y-3">
+              {!original && [
+                ["/products", lang === "cn" ? "产品目录" : "Product catalogue"],
+                ["/#industries", lang === "cn" ? "行业方案" : "Industries"],
+                ["/contact?intent=sample", lang === "cn" ? "申请打样" : "Request a sample"],
+              ].map(([href,label]) => <li key={href}><Link className="text-sm text-gray-300 hover:underline" href={href}>{label}</Link></li>)}
               {t.company.map((link) => (
                 <li key={link.name}>
                   <Link href={link.href} className="text-gray-400 hover:text-accent text-sm transition">{link.name}</Link>
