@@ -1,5 +1,6 @@
 "use client";
 
+import { designs } from "./designs";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -84,6 +85,16 @@ export default function ProductDetailContent({
   const { lang } = useLang();
   const copy = pageCopy[lang];
   const { category, subcategory } = getLocalizedProductSubcategoryResult(product, lang);
+  const collection = designs[subcategory.slug];
+  const files = new Map(galleryImages.map((image) => [image.src.split("/").pop(), image.src]));
+  const cards = collection ? collection.items.map(({ ref, en, cn }) => ({
+    ref,
+    name: lang === "cn" ? cn : en,
+    src: files.get(`ai-example-${String(ref).padStart(2, "0")}.jpg`),
+    tile: ref >= 13 ? ref - 13 : null,
+  })) : galleryImages.map(({ src, alt }, index) => ({
+    ref: index + 1, name: alt, src, tile: null,
+  }));
   const sizes = exampleSizes[subcategory.slug];
   const siblingSubcategories = category.subcategories.filter(
     (item) => item.slug !== subcategory.slug,
@@ -133,23 +144,30 @@ export default function ProductDetailContent({
             <p className="mt-3 text-gray-500">{copy.galleryText}</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 xl:gap-5">
-            {galleryImages.map((image, index) => (
-              <article key={image.src} className="overflow-hidden rounded-2xl border border-stone-200">
-                <div className="relative aspect-square bg-stone-100">
-                  <Image
-                    src={image.src}
-                    alt={`${subcategory.name} #${index + 1}`}
-                    fill
-                    priority={index < 2}
-                    className="object-contain"
-                    quality={88}
-                    sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-                  />
-                  <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-1 text-xs text-white">#{index + 1}</span>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:gap-5">
+            {cards.map(({ ref, name, src, tile }) => (
+              <article key={ref} className="flex flex-col overflow-hidden rounded-2xl border border-stone-200">
+                <div className="relative aspect-square overflow-hidden bg-stone-100">
+                  {tile !== null ? (
+                    <div
+                      role="img"
+                      aria-label={name}
+                      className="absolute -inset-[1%] bg-no-repeat"
+                      style={{
+                        backgroundImage: `url(${collection.sheet})`,
+                        backgroundSize: "200% 200%",
+                        backgroundPosition: `${tile % 2 * 100}% ${Math.floor(tile / 2) * 100}%`,
+                      }}
+                    />
+                  ) : src && (
+                    <Image src={src} alt={name} fill className="object-contain"
+                      quality={88} sizes="(min-width: 768px) 25vw, 50vw" />
+                  )}
+                  <span className="absolute bottom-2 left-2 rounded bg-black/70 px-2 py-1 text-xs text-white">#{ref}</span>
                 </div>
-                <Link href={`/contact?product=${subcategory.slug}&ref=${index+1}`} className="flex items-center justify-between gap-1 p-3 text-xs sm:text-sm font-semibold text-[#103d42] hover:bg-[#eaf4f1]">
-                  {lang==="cn" ? "按此款询价" : "Quote this design"} <ArrowRight size={16}/>
+                <h3 className="px-3 pt-3 text-sm font-semibold text-[#103d42] sm:text-base">{name}</h3>
+                <Link href={`/contact?product=${subcategory.slug}&ref=${ref}`} className="mt-auto flex items-center justify-between gap-1 p-3 text-xs font-medium text-teal-800 hover:bg-[#eaf4f1] sm:text-sm">
+                  {lang === "cn" ? "按此款询价" : "Quote this design"} <ArrowRight size={16}/>
                 </Link>
               </article>
             ))}
