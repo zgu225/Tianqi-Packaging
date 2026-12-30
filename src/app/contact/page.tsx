@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { solutions } from "../solutions";
 import { Mail, MapPin, Clock } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 import { useLang } from "@/context/LanguageContext";
@@ -17,6 +18,11 @@ const initialForm: FormData = { name: "", company: "", email: "", country: "", p
 
 export default function ContactPage() {
   const [form, setForm] = useState<FormData>(initialForm);
+  const [extra, setExtra] = useState<string[]>([]);
+  const [sector, setSector] = useState("");
+  const [reference, setReference] = useState("");
+  const [dimensions, setDimensions] = useState("");
+  const [deadline, setDeadline] = useState("");
   const [draft, setDraft] = useState(false);
   const [sample, setSample] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -26,6 +32,9 @@ export default function ContactPage() {
   const products = getLocalizedAllSubcategories(lang);
   const selected = products.find(item => item.slug === form.product);
   const product = selected?.name || (cn ? "其他 / 需要建议" : "Other / Need advice");
+  const industry = solutions.find(item=>item.key===sector);
+  const sectorName = industry ? translations[lang].home.industries.items[solutions.indexOf(industry)].name : "";
+  const others = products.filter(item=>extra.includes(item.slug) && form.product!==item.slug);
   const quantity = form.quantity ? t.form.quantityOptions[Number(form.quantity)] : "";
   const request = sample ? (cn ? "申请打样" : "Sample request") : (cn ? "包装询价" : "Packaging quote");
   const hints = {
@@ -36,15 +45,19 @@ export default function ContactPage() {
   const hint = selected ? hints[selected.categorySlug as keyof typeof hints] : "";
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const slug = params.get("product");
-    if (slug && getLocalizedAllSubcategories("en").some(item => item.slug === slug)) {
-      setForm(prev => ({ ...prev, product: slug }));
-    }
+    const valid = getLocalizedAllSubcategories("en").map(item=>item.slug);
+    const slugs = Array.from(new Set(params.get("product")?.split(","))).filter(x=>valid.includes(x)||x==="other").slice(0,3);
+    setForm(prev => ({...prev, product: slugs[0] || ""}));
+    setExtra(slugs.slice(1));
+    const ref = params.get("ref");
+    if (slugs.length===1 && slugs[0]!=="other" && ref && /^[1-9]\d{0,2}$/.test(ref)) setReference(ref);
+    setSector(params.get("industry") || "");
     setSample(params.get("intent") === "sample");
   }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
+    if (name==="product") setReference("");
     setForm(prev => ({ ...prev, [name]: value }));
   };
   const subject = [request, product, form.company].join(" — ");
@@ -53,7 +66,11 @@ export default function ContactPage() {
     [cn ? "公司" : "Company", form.company],
     [cn ? "邮箱" : "Email", form.email],
     [cn ? "国家或地区" : "Country or region", form.country],
-    [cn ? "产品" : "Product", product],
+    [cn ? "行业" : "Industry", sectorName],
+    [cn ? "产品" : "Products", [product, ...others.map(item=>item.name)].join(" / ")],
+    [cn ? "图库编号" : "Design reference", reference && "#"+reference],
+    [cn ? "尺寸" : "Dimensions", dimensions],
+    [cn ? "期望到货日" : "Target delivery", deadline],
     [cn ? "数量" : "Quantity", quantity],
     [cn ? "项目详情" : "Project details", form.message],
   ].filter(([, value]) => value).map(([label, value]) => label + ": " + value).join("\n");
@@ -66,18 +83,18 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen pt-24 bg-stone-50">
+    <main className="min-h-screen pt-20 bg-stone-50">
       {/* Header */}
-      <section className="py-20 bg-primary text-white text-center">
+      <section className="py-10 bg-[#eaf4f1] text-[#103d42] text-center">
         <ScrollReveal className="container mx-auto px-6">
-          <span className="text-accent text-sm font-bold uppercase tracking-widest">{t.hero.tagline}</span>
-          <h1 className="text-5xl font-bold mt-4 mb-4">{sample ? request : t.hero.h1}</h1>
-          <p className="text-gray-300 text-lg max-w-xl mx-auto">{t.hero.p}</p>
+          <span className="text-teal-800 text-sm font-bold uppercase tracking-widest">{t.hero.tagline}</span>
+          <h1 className="text-3xl sm:text-5xl font-bold my-3 tracking-tight">{sample ? request : t.hero.h1}</h1>
+          <p className="text-stone-600 text-base max-w-xl mx-auto">{t.hero.p}</p>
         </ScrollReveal>
       </section>
 
       {/* Main Content */}
-      <section className="py-20">
+      <section className="py-10">
         <ScrollReveal className="container mx-auto px-6">
           <div className="grid lg:grid-cols-3 gap-12 max-w-6xl mx-auto">
             {/* Form */}
@@ -105,6 +122,16 @@ export default function ContactPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
+                    {reference && <button type="button" onClick={()=>setReference("")} className="rounded-xl bg-[#eaf4f1] px-4 py-3 text-sm font-semibold">{product} · {cn?"图库编号":"Design"} #{reference} ×</button>}
+                    {industry && <div className="rounded-xl bg-[#eaf4f1] p-4 text-sm leading-6">
+                      <strong>{sectorName}</strong>
+                      <p>{cn ? "请提供" : "Please include "}{industry.ask[cn ? 1 : 0]}</p>
+                      <button type="button" onClick={()=>setSector("")} className="underline">{cn?"移除行业":"Clear industry"}</button>
+                    </div>}
+                    {others.length>0 && <div className="rounded-xl bg-[#fcebd6] p-4 text-sm">
+                      <p className="mb-2 font-semibold">{cn?"同时询价（可在项目详情中分别注明用量和尺寸）":"Also quote these items. List individual quantities and sizes in the project details."}</p>
+                      {others.map(item=><button key={item.slug} type="button" className="mr-2 rounded-full bg-white px-3 py-2" onClick={()=>setExtra(prev=>prev.filter(x=>x!==item.slug))}>{item.name} ×</button>)}
+                    </div>}
                     <label className="flex items-center gap-3 font-medium">
                       <input type="checkbox" checked={sample} onChange={e => setSample(e.target.checked)} className="h-5 w-5 accent-black" />
                       {cn ? "我想先申请打样" : "I’d like a sample before production"}
@@ -134,7 +161,7 @@ export default function ContactPage() {
                         <label htmlFor="product" className="block text-sm font-semibold text-gray-700 mb-2">{t.form.productLabel}</label>
                         <select id="product" name="product" required value={form.product} onChange={handleChange} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition bg-white">
                           <option value="">{t.form.productDefault}</option>
-                          {products.map(item => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+                          {products.filter(item=>!extra.includes(item.slug)).map(item => <option key={item.slug} value={item.slug}>{item.name}</option>)}
                           <option value="other">{cn ? "其他 / 需要建议" : "Other / Need advice"}</option>
                         </select>
                       </div>
@@ -146,12 +173,20 @@ export default function ContactPage() {
                         </select>
                       </div>
                     </div>
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <label className="text-sm font-semibold text-gray-700">{cn?"尺寸与单位":"Dimensions with units"}
+                        <input className="mt-2 w-full rounded-xl border px-4 py-3 font-normal" value={dimensions} onChange={e=>setDimensions(e.target.value)} placeholder="180 × 120 × 45 mm"/>
+                      </label>
+                      <label className="text-sm font-semibold text-gray-700">{cn?"期望到货日":"Target delivery date"}
+                        <input type="date" className="mt-2 w-full min-w-0 rounded-xl border bg-white px-4 py-3 font-normal" value={deadline} onChange={e=>setDeadline(e.target.value)} />
+                      </label>
+                    </div>
                     <div>
                       <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">{t.form.messageLabel}</label>
                       {hint && <p className="mb-2 text-sm text-stone-600">{cn ? "建议注明：" : "Helpful details: "}{hint}</p>}
                       <textarea id="message" name="message" value={form.message} onChange={handleChange} rows={5} placeholder={cn ? "图库编号、收货城市、期望到货日期及其他要求" : "Gallery reference #, delivery city, target arrival date and other requirements"} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition resize-none" />
                     </div>
-                    <button type="submit" className="w-full bg-primary text-white py-4 rounded-xl font-semibold hover:bg-accent hover:text-accent-foreground transition disabled:opacity-60">
+                    <button type="submit" className="w-full bg-[#103d42] text-white py-4 rounded-xl font-semibold hover:bg-accent hover:text-accent-foreground transition disabled:opacity-60">
                       {cn ? "预览询盘邮件" : "Preview inquiry email"}
                     </button>
                     <p className="text-sm text-gray-600 text-center">{cn ? "此表单仅生成草稿，请在邮箱中完成发送。" : "This form prepares a draft. Send it from your own email account."}</p>
