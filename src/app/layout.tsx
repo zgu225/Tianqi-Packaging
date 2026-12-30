@@ -5,8 +5,8 @@ import "./globals.css";
 
 
 export const metadata: Metadata = {
-    title: "Tianqi Packaging 天启包装 | Custom Paper Boxes, Card Decks & Stationery",
-    description: "Tianqi Packaging 天启包装 specializes in high-end custom paper packaging, including paper boxes, card decks, stationery, and sustainable retail packaging solutions.",
+    title: "Tianqi Packaging 天奇包装 | Custom Paper Boxes, Card Decks & Stationery",
+    description: "Tianqi Packaging 天奇包装 specializes in high-end custom paper packaging, including paper boxes, card decks, stationery, and sustainable retail packaging solutions.",
 };
 
 import Navbar from "@/components/Navbar";
